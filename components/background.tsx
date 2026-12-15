@@ -11,20 +11,28 @@ export function BackgroundLayer({ settings }: { settings: BackgroundSettings }) 
   const { images, enabled, rotate, pinned, opacity } = settings
   const n = images.length
 
+  // null이면 처음 한 번 무작위로 고른 사진을 쓴다
   const [seed] = React.useState(Math.random)
-  const [tick, setTick] = React.useState(0)
+  const [picked, setPicked] = React.useState<number | null>(null)
   // 0: 정상, 1: 원본 실패(썸네일 사용), 2: 썸네일도 실패(건너뜀)
   const [bad, setBad] = React.useState<Record<string, number>>({})
 
   React.useEffect(() => {
     if (!rotate || n < 2) return
-    const timer = setInterval(() => setTick((t) => t + 1), ROTATE_MS)
+    // 직전과 다른 사진을 무작위로 고른다
+    const timer = setInterval(() => {
+      setPicked((prev) => {
+        const current = prev ?? Math.floor(seed * n)
+        const next = Math.floor(Math.random() * (n - 1))
+        return next >= current ? next + 1 : next
+      })
+    }, ROTATE_MS)
     return () => clearInterval(timer)
-  }, [rotate, n])
+  }, [rotate, n, seed])
 
   if (!enabled || n === 0) return null
 
-  const start = rotate ? Math.floor(seed * n) + tick : pinned
+  const start = rotate ? (picked ?? Math.floor(seed * n)) : pinned
   let index = ((start % n) + n) % n
   for (let i = 0; i < n && bad[images[index].url] === 2; i++) index = (index + 1) % n
   const img = images[index]

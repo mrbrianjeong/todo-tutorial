@@ -32,9 +32,14 @@ export function BackgroundPanel({ bg }: { bg: Bg }) {
             {busy ? "가져오는 중…" : "50장 가져오기"}
           </Button>
         </div>
+        <div>
+          <Button size="sm" variant="outline" onClick={() => void bg.loadLocal()} disabled={busy}>
+            저장된 사진 불러오기
+          </Button>
+        </div>
         {error && <p className="text-sm text-destructive">{error}</p>}
         <p className="text-xs text-muted-foreground">
-          사진은 저장하지 않고 검색 결과의 링크로만 불러옵니다. 개인용으로만 쓰세요.
+          검색한 사진은 링크로만 불러옵니다. 저장된 사진은 public/backgrounds 폴더에서 읽습니다. 개인용으로만 쓰세요.
         </p>
       </section>
 
@@ -72,7 +77,7 @@ export function BackgroundPanel({ bg }: { bg: Bg }) {
               checked={settings.rotate}
               onChange={(e) => patch({ rotate: e.target.checked })}
             />
-            30초마다 자동으로 바꾸기
+            30초마다 무작위로 바꾸기
           </label>
         </div>
       </section>

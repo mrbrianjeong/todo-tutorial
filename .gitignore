@@ -34,3 +34,6 @@ pnpm-debug.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# 개인용 배경 사진 (저작권이 있어 저장소에 올리지 않는다)
+public/backgrounds/

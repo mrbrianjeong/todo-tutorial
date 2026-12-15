@@ -41,7 +41,17 @@ async function fetchImages(query: string): Promise<BgImage[]> {
   return data.images as BgImage[]
 }
 
-/** 배경 사진 설정. 첫 실행 때는 "리센느" 사진 50장을 기본으로 가져온다. */
+/** public/backgrounds 에 저장된 사진 목록 */
+async function fetchLocal(): Promise<BgImage[]> {
+  const res = await fetch("/api/backgrounds")
+  const data = await res.json()
+  return (data.images ?? []) as BgImage[]
+}
+
+/**
+ * 배경 사진 설정. 첫 실행 때는 저장된 사진(public/backgrounds)을 쓰고,
+ * 저장된 사진이 없으면 "리센느" 사진 50장을 검색해 가져온다.
+ */
 export function useBackground() {
   const [settings, setSettings] = useLocalStorage<BackgroundSettings>(
     "background",
@@ -75,17 +85,42 @@ export function useBackground() {
     [setSettings]
   )
 
-  // 첫 실행: 기본 사진을 자동으로 가져온다 (성공할 때까지 접속할 때마다 다시 시도)
+  const loadLocal = React.useCallback(async () => {
+    setBusy(true)
+    setError("")
+    try {
+      const images = await fetchLocal()
+      if (images.length === 0) throw new Error("저장된 사진이 없습니다 (public/backgrounds).")
+      setSettings((s) => ({
+        ...s,
+        query: "저장된 사진",
+        images,
+        pinned: 0,
+        enabled: true,
+        initialized: true,
+      }))
+      return true
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "사진을 불러오지 못했습니다.")
+      return false
+    } finally {
+      setBusy(false)
+    }
+  }, [setSettings])
+
+  // 첫 실행: 저장된 사진을 쓰고, 없으면 검색으로 가져온다 (성공할 때까지 접속할 때마다 다시 시도)
   const started = React.useRef(false)
   React.useEffect(() => {
     if (started.current || settings.initialized) return
     started.current = true
-    void search(settings.query || DEFAULT_QUERY)
-  }, [settings.initialized, settings.query, search])
+    void loadLocal().then((ok) => {
+      if (!ok) void search(DEFAULT_QUERY)
+    })
+  }, [settings.initialized, loadLocal, search])
 
   function patch(p: Partial<BackgroundSettings>) {
     setSettings((s) => ({ ...s, ...p }))
   }
 
-  return { settings, busy, error, search, patch }
+  return { settings, busy, error, search, loadLocal, patch }
 }
