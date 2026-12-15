@@ -4,6 +4,9 @@ import * as React from "react"
 
 import { useLocalStorage } from "@/hooks/use-local-storage"
 
+/** auto: 창 모양에 맞춰 자동 선택, cover: 화면을 꽉 채움(잘림), contain: 사진 전체를 보여 줌 */
+export type BgFit = "auto" | "cover" | "contain"
+
 export type BgImage = { url: string; thumb: string }
 
 export type BackgroundSettings = {
@@ -11,6 +14,10 @@ export type BackgroundSettings = {
   images: BgImage[]
   /** 이미지 불투명도 0~100 */
   opacity: number
+  /** 사진을 화면에 맞추는 방식 (없으면 auto) */
+  fit?: BgFit
+  /** 사진 위에 깔리는 내용 영역 배경의 진하기 0~100 (없으면 기본값) */
+  panel?: number
   enabled: boolean
   /** true면 일정 간격으로 사진을 바꾼다 */
   rotate: boolean
@@ -20,6 +27,8 @@ export type BackgroundSettings = {
   initialized: boolean
 }
 
+export const DEFAULT_PANEL = 40
+
 export const DEFAULT_QUERY = "리센느"
 export const DEFAULT_COUNT = 50
 
@@ -27,6 +36,7 @@ export const DEFAULT_BACKGROUND: BackgroundSettings = {
   query: DEFAULT_QUERY,
   images: [],
   opacity: 60,
+  panel: 40,
   enabled: true,
   rotate: true,
   pinned: 0,

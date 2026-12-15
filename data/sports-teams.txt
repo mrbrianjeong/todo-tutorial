@@ -1,0 +1,666 @@
+# 스포츠 팀 목록 (종목<TAB>팀). bun run teams:update 로 갱신한다.
+# 갱신일: 2026-12-15
+kbaseball	대한민국
+kbaseball	두산
+kbaseball	롯데
+kbaseball	삼성
+kbaseball	일본
+kbaseball	차이니스 타이베이
+kbaseball	키움
+kbaseball	한화
+kbaseball	호주
+kbaseball	KIA
+kbaseball	KT
+kbaseball	LG
+kbaseball	NC
+kbaseball	SSG
+kfootball	가시마
+kfootball	가시와 레이솔
+kfootball	가와사키
+kfootball	감바 오사카
+kfootball	강원
+kfootball	경기남부소방
+kfootball	경남
+kfootball	경주 한수원
+kfootball	골 고하르
+kfootball	광주
+kfootball	교토 상가
+kfootball	김천
+kfootball	김포
+kfootball	김해
+kfootball	나가사키
+kfootball	나고야
+kfootball	나사프
+kfootball	네옴
+kfootball	넵치
+kfootball	뉴캐슬 제츠
+kfootball	다이아몬드FC
+kfootball	대구
+kfootball	대전
+kfootball	대한민국
+kfootball	도쿄 베르디
+kfootball	동고FC
+kfootball	디라이프
+kfootball	라밤바FC
+kfootball	라이언 시티 세일러스
+kfootball	라차부리
+kfootball	레바논
+kfootball	리턴즈FC
+kfootball	마치다 젤비아
+kfootball	말레이시아
+kfootball	멜버른 FC
+kfootball	무하라크
+kfootball	미토
+kfootball	바레인
+kfootball	반둥
+kfootball	베이징 궈안
+kfootball	베트남
+kfootball	벨기에
+kfootball	부리람
+kfootball	부산
+kfootball	부천
+kfootball	북한
+kfootball	비셀 고베
+kfootball	비에트텔
+kfootball	사우디아라비아
+kfootball	상하이 선화
+kfootball	상하이 하이강
+kfootball	샤바브 알 아흘리
+kfootball	서울
+kfootball	서울E
+kfootball	성남
+kfootball	세레소 오사카
+kfootball	수원
+kfootball	수원FC
+kfootball	수원FC 위민
+kfootball	스바이 리엥
+kfootball	시리아
+kfootball	시미즈
+kfootball	싱가포르
+kfootball	아랍에미리트
+kfootball	아르카닥
+kfootball	안산
+kfootball	안양
+kfootball	알 가라파
+kfootball	알 나스르
+kfootball	알 나흐다
+kfootball	알 디리야
+kfootball	알 라이얀
+kfootball	알 리야드
+kfootball	알 사드
+kfootball	알 샤밥
+kfootball	알 쇼르타
+kfootball	알 시브
+kfootball	알 아인
+kfootball	알 아흘리
+kfootball	알 이티파크
+kfootball	알 이티하드
+kfootball	알 카디시야
+kfootball	알 칼리즈
+kfootball	알 콜루드
+kfootball	알 타아원
+kfootball	알 파살리
+kfootball	알 파이살리
+kfootball	알 파이하
+kfootball	알 파테
+kfootball	알 하젬
+kfootball	알 후세인
+kfootball	알 힐랄
+kfootball	알샤말
+kfootball	알와슬
+kfootball	알와흐다
+kfootball	알자지라
+kfootball	알칼디야 SC
+kfootball	압하
+kfootball	애들레이드
+kfootball	에스테그랄
+kfootball	에어포스
+kfootball	예멘
+kfootball	오만
+kfootball	오카야마
+kfootball	요르단
+kfootball	요코하마 F.M
+kfootball	용인
+kfootball	우라와
+kfootball	우즈베키스탄
+kfootball	울산
+kfootball	이라크
+kfootball	이란
+kfootball	이스트 벵갈
+kfootball	인도
+kfootball	인도네시아
+kfootball	인천
+kfootball	일본
+kfootball	전남
+kfootball	전북
+kfootball	제주
+kfootball	제프 치바
+kfootball	조호르
+kfootball	중국
+kfootball	천안
+kfootball	충남아산
+kfootball	충북청주
+kfootball	카타르
+kfootball	쿠웨이트
+kfootball	쿠칭 시티
+kfootball	키르기스스탄
+kfootball	키치
+kfootball	타이포
+kfootball	타지키스탄
+kfootball	태국
+kfootball	탬피니스 로버스
+kfootball	트락토르
+kfootball	파주
+kfootball	파흐타코르
+kfootball	팔레스타인
+kfootball	포트
+kfootball	포항
+kfootball	프놈펜 크라운
+kfootball	프레스 ZD FC
+kfootball	호주
+kfootball	화성
+kfootball	후쿠오카
+kfootball	히로시마
+kfootball	BG 빠툼 유나이티드
+kfootball	CAHN
+kfootball	FC 도쿄
+kfootball	FC섭돌이
+wfootball	1.FCK
+wfootball	가지안테프
+wfootball	갈라타사라이
+wfootball	겐츨러빌리히
+wfootball	고 어헤드 이글스
+wfootball	괴체페
+wfootball	그라나다
+wfootball	그리스
+wfootball	그림즈비
+wfootball	글라트바흐
+wfootball	나시오날
+wfootball	나폴리
+wfootball	내쉬빌
+wfootball	네덜란드
+wfootball	노르셸란
+wfootball	노르웨이
+wfootball	노리치
+wfootball	노츠 카운티
+wfootball	노팅엄
+wfootball	뉴잉글랜드
+wfootball	뉴질랜드
+wfootball	뉴칼레도니아
+wfootball	뉴캐슬
+wfootball	뉴포트
+wfootball	니스
+wfootball	다름슈타트98
+wfootball	대한민국
+wfootball	댈러스
+wfootball	더비 카운티
+wfootball	던디
+wfootball	던디 유나이티드
+wfootball	데포르티보
+wfootball	덴마크
+wfootball	도르트문트
+wfootball	도미니카 공화국
+wfootball	독일
+wfootball	디나모 드레스덴
+wfootball	디나모 자그레브
+wfootball	라네르스
+wfootball	라싱
+wfootball	라이프치히
+wfootball	라치오
+wfootball	라트비아
+wfootball	랑스
+wfootball	러시아
+wfootball	레디스
+wfootball	레딩
+wfootball	레반테
+wfootball	레버쿠젠
+wfootball	레스터 시티
+wfootball	레알 마드리드
+wfootball	레이턴
+wfootball	레인저스
+wfootball	레체
+wfootball	레프스키
+wfootball	레흐
+wfootball	렉섬
+wfootball	렌
+wfootball	로리앙
+wfootball	로마
+wfootball	로멀
+wfootball	로테르담
+wfootball	뢰번
+wfootball	루가노
+wfootball	루마니아
+wfootball	루턴 타운
+wfootball	룩셈부르크
+wfootball	르 망
+wfootball	르 아브르
+wfootball	리가
+wfootball	리버풀
+wfootball	리에주
+wfootball	리옹
+wfootball	리제
+wfootball	리즈
+wfootball	리투아니아
+wfootball	리히텐슈타인
+wfootball	릴
+wfootball	릴스트롬
+wfootball	링비
+wfootball	링컨
+wfootball	링컨 레드
+wfootball	마더웰
+wfootball	마르세유
+wfootball	마리티무
+wfootball	마멜로디
+wfootball	마이애미
+wfootball	마인츠
+wfootball	마하다혼다
+wfootball	말라가
+wfootball	말리
+wfootball	맨스필드
+wfootball	맨시티
+wfootball	맨유
+wfootball	메헬런
+wfootball	멕시코
+wfootball	모나코
+wfootball	모레이렌스
+wfootball	모로코
+wfootball	모잠비크
+wfootball	몬차
+wfootball	몬테네그로
+wfootball	몰도바
+wfootball	몰타
+wfootball	미국
+wfootball	미들즈브러
+wfootball	미란데스
+wfootball	미얄비
+wfootball	미트윌란
+wfootball	밀란
+wfootball	밀월
+wfootball	바넷
+wfootball	바레인
+wfootball	바르셀로나
+wfootball	바샤크셰히르
+wfootball	바슬란드-베베렌
+wfootball	바예카노
+wfootball	바이에른 뮌헨
+wfootball	바이킹
+wfootball	발렌시아
+wfootball	배로우
+wfootball	버밍엄
+wfootball	번리
+wfootball	베네수엘라
+wfootball	베네치아
+wfootball	베로나
+wfootball	베스테를로
+wfootball	베식타시
+wfootball	베트남
+wfootball	베티스
+wfootball	벤피카
+wfootball	벨기에
+wfootball	벨라루스
+wfootball	보되 / 글림트
+wfootball	보라츠 BB
+wfootball	보스니아 헤르체고비나
+wfootball	보훔
+wfootball	본머스
+wfootball	볼로냐
+wfootball	볼리비아
+wfootball	볼튼
+wfootball	북마케도니아
+wfootball	북아일랜드
+wfootball	불가리아
+wfootball	브라가
+wfootball	브라이턴
+wfootball	브라질
+wfootball	브란
+wfootball	브래드퍼드
+wfootball	브레멘
+wfootball	브레스트
+wfootball	브렌트퍼드
+wfootball	브뢴비
+wfootball	브리스톨 C
+wfootball	블랙번
+wfootball	블랙풀
+wfootball	비보리
+wfootball	비야레알
+wfootball	비제우
+wfootball	비토리아 SC
+wfootball	빅토리아 플젠
+wfootball	빌럼 II
+wfootball	빌바오
+wfootball	사라고사
+wfootball	사모라
+wfootball	사바하
+wfootball	사수올로
+wfootball	사우디 아라비아
+wfootball	사우디아라비아
+wfootball	사우샘프턴
+wfootball	산 안드레우
+wfootball	산마리노
+wfootball	산타 클라라
+wfootball	삼순
+wfootball	샤를루아
+wfootball	샤흐타르
+wfootball	샬럿
+wfootball	샬케
+wfootball	선덜랜드
+wfootball	세네갈
+wfootball	세르비아
+wfootball	세르클러 브뤼허
+wfootball	세비야
+wfootball	세인트 미렌
+wfootball	세인트 존스턴
+wfootball	세인트루이스
+wfootball	셀타 데 비고
+wfootball	셀틱
+wfootball	셰필드
+wfootball	소시에다드
+wfootball	소피아
+wfootball	솔트 레이크
+wfootball	쇠네르위스케
+wfootball	수리남
+wfootball	슈루스버리
+wfootball	슈투트가르트
+wfootball	스완지
+wfootball	스웨덴
+wfootball	스위스
+wfootball	스코틀랜드
+wfootball	스토크
+wfootball	스투름
+wfootball	스트라스부르
+wfootball	스파르타
+wfootball	스페인
+wfootball	스포르팅 CP
+wfootball	슬라비아
+wfootball	슬로바키아
+wfootball	슬로반
+wfootball	슬로베니아
+wfootball	시리아
+wfootball	시애틀
+wfootball	시카고
+wfootball	시타르트
+wfootball	신시내티
+wfootball	신트 트라이덴
+wfootball	실케보리
+wfootball	싱가포르
+wfootball	아라랏
+wfootball	아랍에미리트
+wfootball	아로사
+wfootball	아로카
+wfootball	아르메니아
+wfootball	아르헨티나
+wfootball	아메드
+wfootball	아빌라
+wfootball	아스널
+wfootball	아약스
+wfootball	아우크스부르크
+wfootball	아이슬란드
+wfootball	아이티
+wfootball	아일랜드
+wfootball	아제르바이잔
+wfootball	아탈란타
+wfootball	안더레흐트
+wfootball	안도라
+wfootball	안테케라
+wfootball	알라베스
+wfootball	알란야스포르
+wfootball	알바니아
+wfootball	알바세테
+wfootball	알베르카
+wfootball	알제리
+wfootball	알크마르 잔스트리크
+wfootball	앙제
+wfootball	애버딘
+wfootball	애스턴 빌라
+wfootball	앤트워프
+wfootball	야길레노니아
+wfootball	야블로넥
+wfootball	어스퀘이크
+wfootball	에그나티아
+wfootball	에르주룸
+wfootball	에버턴
+wfootball	에스와티니
+wfootball	에스칼데스
+wfootball	에스토니아
+wfootball	에스파뇰
+wfootball	에유프스포르
+wfootball	에콰도르
+wfootball	엑셀시오르
+wfootball	엑스터
+wfootball	엘버스베르크
+wfootball	엘체
+wfootball	오모니아
+wfootball	오사수나
+wfootball	오세르
+wfootball	오스트리아
+wfootball	온두라스
+wfootball	올랜도 시티
+wfootball	올림피아코스
+wfootball	왓퍼드
+wfootball	요르단
+wfootball	요크
+wfootball	우간다
+wfootball	우니온 베를린
+wfootball	우디네세
+wfootball	우루과이
+wfootball	우즈베키스탄
+wfootball	우크라이나
+wfootball	울버햄튼
+wfootball	웨스트 브롬
+wfootball	웨스트햄
+wfootball	웨일스
+wfootball	위건
+wfootball	위니옹 SG
+wfootball	위트레흐트
+wfootball	유로파
+wfootball	유벤투스
+wfootball	이라크
+wfootball	이란
+wfootball	이베리아
+wfootball	이스라엘
+wfootball	이스토릴
+wfootball	이스트렐라 아마도라
+wfootball	이집트
+wfootball	이탈리아
+wfootball	인도
+wfootball	인테르
+wfootball	일본
+wfootball	입스위치
+wfootball	잉글랜드
+wfootball	자메이카
+wfootball	잘츠부르크
+wfootball	제노아
+wfootball	제니트
+wfootball	조지아
+wfootball	중국
+wfootball	쥘터 바레험
+wfootball	즈베즈다
+wfootball	즈볼레
+wfootball	지로나
+wfootball	지브롤터
+wfootball	질 비센트
+wfootball	찰튼
+wfootball	체스터필드
+wfootball	체코
+wfootball	첼시
+wfootball	초룸
+wfootball	칠레
+wfootball	카디즈
+wfootball	카디프
+wfootball	카르타헤나
+wfootball	카메룬
+wfootball	카사 피아
+wfootball	카스텔론
+wfootball	카심파샤
+wfootball	카우노
+wfootball	카이라트
+wfootball	카자흐스탄
+wfootball	카타르
+wfootball	칼리아리
+wfootball	캄부르
+wfootball	켈예
+wfootball	코냐
+wfootball	코르트리크
+wfootball	코모
+wfootball	코벤트리
+wfootball	코소보
+wfootball	코스타리카
+wfootball	코차엘리스포르
+wfootball	코트디부아르
+wfootball	코펜하겐
+wfootball	콜롬버스
+wfootball	콜롬비아
+wfootball	쾰른
+wfootball	쿠바
+wfootball	쿠웨이트
+wfootball	크레모네세
+wfootball	크로아티아
+wfootball	크류
+wfootball	크리스털
+wfootball	클럽 브뤼헤
+wfootball	키프로스
+wfootball	킬마녹
+wfootball	타지키스탄
+wfootball	탄자니아
+wfootball	테네리페
+wfootball	텔스타
+wfootball	토레엔스
+wfootball	토리노
+wfootball	토트넘
+wfootball	톨루카
+wfootball	툰
+wfootball	툴루즈
+wfootball	튀르키예
+wfootball	트라브존
+wfootball	트루아
+wfootball	트벤터
+wfootball	파나마
+wfootball	파나시나이코스
+wfootball	파더보른
+wfootball	파라과이
+wfootball	파르마
+wfootball	파리 FC
+wfootball	파말리캉
+wfootball	파포스
+wfootball	팔레르모
+wfootball	팔레스타인
+wfootball	팔메이라스
+wfootball	팰커크
+wfootball	페네르바체
+wfootball	페렌츠바로스
+wfootball	페로 제도
+wfootball	페루
+wfootball	페예노르트
+wfootball	포르투
+wfootball	포르투갈
+wfootball	포츠머스
+wfootball	포틀랜드
+wfootball	폴란드
+wfootball	풀럼
+wfootball	프라이부르크
+wfootball	프랑스
+wfootball	프랑크푸르트
+wfootball	프레스턴
+wfootball	프로시노네
+wfootball	플릿우드 타운
+wfootball	피오렌티나
+wfootball	피지
+wfootball	핀란드
+wfootball	필라델피아
+wfootball	하이버니언
+wfootball	하츠
+wfootball	하포엘 브엘셰바
+wfootball	함부르크
+wfootball	헐 시티
+wfootball	헝가리
+wfootball	헤르타
+wfootball	헤이덕
+wfootball	헤타페
+wfootball	헨트
+wfootball	헹크
+wfootball	호르센스
+wfootball	호주
+wfootball	호펜하임
+wfootball	홀슈타인
+wfootball	화이트캡스
+wfootball	휴스턴
+wfootball	흐로닝언
+wfootball	히렌빈
+wfootball	히우 아브
+wfootball	히혼
+wfootball	ADO 덴 하그
+wfootball	AEK 아테네
+wfootball	AGF
+wfootball	AT 마드리드
+wfootball	CS U 크라이오바
+wfootball	FC 안도라
+wfootball	KuPS
+wfootball	LAFC
+wfootball	LASK
+wfootball	MK돈스
+wfootball	NEC 네이메헌
+wfootball	OB
+wfootball	OFI
+wfootball	PSG
+wfootball	PSV 아인트호벤
+wfootball	QPR
+wfootball	RAAL
+kbasketball	고양 소노
+kbasketball	대구 한국가스공사
+kbasketball	부산 KCC
+kbasketball	삼성생명
+kbasketball	서울 삼성
+kbasketball	서울 SK
+kbasketball	수원 KT
+kbasketball	신한은행
+kbasketball	안양 정관장
+kbasketball	우리은행
+kbasketball	울산 현대모비스
+kbasketball	원주 DB
+kbasketball	창원 LG
+kbasketball	하나은행
+kbasketball	BNK 썸
+kbasketball	KB스타즈
+wbasketball	골든스테이트
+wbasketball	뉴올리언즈
+wbasketball	뉴욕
+wbasketball	댈러스
+wbasketball	덴버
+wbasketball	디트로이트
+wbasketball	마이애미
+wbasketball	멤피스
+wbasketball	미네소타
+wbasketball	밀워키
+wbasketball	보스턴
+wbasketball	브루클린
+wbasketball	새크라멘토
+wbasketball	샌안토니오
+wbasketball	샬럿
+wbasketball	시카고
+wbasketball	애틀랜타
+wbasketball	오클라호마
+wbasketball	올랜도
+wbasketball	워싱턴
+wbasketball	유타
+wbasketball	인디애나
+wbasketball	클리블랜드
+wbasketball	토론토
+wbasketball	포틀랜드
+wbasketball	피닉스
+wbasketball	필라델피아
+wbasketball	휴스턴
+wbasketball	LA레이커스
+wbasketball	LA클리퍼스
+kvolleyball	대한항공
+kvolleyball	삼성화재
+kvolleyball	우리카드
+kvolleyball	정관장
+kvolleyball	한국도로공사
+kvolleyball	한국전력
+kvolleyball	현대건설
+kvolleyball	현대캐피탈
+kvolleyball	흥국생명
+kvolleyball	GS칼텍스
+kvolleyball	IBK기업은행
+kvolleyball	KB손해보험
+kvolleyball	OK저축은행

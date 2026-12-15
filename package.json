@@ -10,6 +10,7 @@
     "lint": "eslint",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "typecheck": "tsc --noEmit",
+    "teams:update": "node scripts/update-teams.mjs",
     "test": "vitest run",
     "test:watch": "vitest"
   },

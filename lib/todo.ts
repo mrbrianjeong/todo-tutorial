@@ -15,6 +15,21 @@ export function colorOf(id: string | undefined) {
   return COLORS.find((c) => c.id === id) ?? COLORS[0]
 }
 
+/** 일정의 분류: 내가 직접 하는 일인지, 영화·스포츠 같은 외부 일정인지 */
+export const CATEGORIES = [
+  { id: "mine", label: "내 일정", emoji: "✅" },
+  { id: "movie", label: "영화", emoji: "🎬" },
+  { id: "netflix", label: "넷플릭스", emoji: "📺" },
+  { id: "sports", label: "스포츠", emoji: "🏟️" },
+  { id: "celeb", label: "공연·연예인", emoji: "🎤" },
+] as const
+
+export type CategoryId = (typeof CATEGORIES)[number]["id"]
+
+export function categoryInfo(id: string | undefined) {
+  return CATEGORIES.find((c) => c.id === id) ?? CATEGORIES[0]
+}
+
 export type ExternalKind = "celeb" | "movie" | "navermovie" | "netflix" | "sports"
 
 export type Todo = {
@@ -26,11 +41,22 @@ export type Todo = {
   /** "HH:mm" (없으면 종일) */
   time?: string
   color: ColorId
+  /** 분류. 없으면(예전 데이터) 내 일정으로 본다 */
+  category?: CategoryId
   memo?: string
   /** 일정 몇 분 전에 알릴지. undefined면 알림 없음 */
   notify?: number
   /** 외부 일정에서 가져온 항목이면 구독 id */
   subId?: string
+}
+
+/** 외부 일정 종류에 해당하는 분류 */
+export const KIND_CATEGORY: Record<ExternalKind, CategoryId> = {
+  celeb: "celeb",
+  movie: "movie",
+  navermovie: "movie",
+  netflix: "netflix",
+  sports: "sports",
 }
 
 export type TodoExtra = Partial<Omit<Todo, "id" | "text" | "date">>

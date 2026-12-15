@@ -18,7 +18,7 @@ import { Postit } from "@/components/postit"
 import { ShareDialog } from "@/components/share-dialog"
 import { AddTodoInput, TodoItem, inputClass } from "@/components/todo-item"
 import { Button } from "@/components/ui/button"
-import { useBackground } from "@/hooks/use-background"
+import { DEFAULT_PANEL, useBackground } from "@/hooks/use-background"
 import { useExternalSync } from "@/hooks/use-external-sync"
 import { useLocalStorage } from "@/hooks/use-local-storage"
 import { useNotifications } from "@/hooks/use-notifications"
@@ -32,7 +32,15 @@ import {
   weekDays,
 } from "@/lib/date"
 import { decodeShare } from "@/lib/share"
-import { colorOf, sortByDateTime, type Todo, type TodoActions } from "@/lib/todo"
+import {
+  CATEGORIES,
+  categoryInfo,
+  colorOf,
+  sortByDateTime,
+  type CategoryId,
+  type Todo,
+  type TodoActions,
+} from "@/lib/todo"
 import { cn } from "@/lib/utils"
 
 const TABS: { view: View; label: string }[] = [
@@ -104,6 +112,7 @@ export function TodoApp() {
   const [share, setShare] = React.useState<{ title: string; todos: Todo[] } | null>(null)
   const [sharedClosed, setSharedClosed] = React.useState(false)
   const [filter, setFilter] = React.useState<Filter>("all")
+  const [category, setCategory] = React.useState<CategoryId | "all">("all")
 
   // 서버와 클라이언트의 "오늘"이 다를 수 있으므로 마운트 후에만 그린다
   const mounted = React.useSyncExternalStore(
@@ -202,15 +211,27 @@ export function TodoApp() {
   const open = (t: Todo) => setOpenId(t.id)
   const common = { cursor, today, byDate, actions, select, open }
   const dateForList = listDate ?? today
-  const visibleTodos = todos.filter((t) =>
-    filter === "all" ? true : filter === "completed" ? t.done : !t.done
+  // 분류와 상태(전체/진행중/완료) 필터를 함께 적용한다
+  const visibleTodos = todos.filter(
+    (t) =>
+      (category === "all" || categoryInfo(t.category).id === category) &&
+      (filter === "all" ? true : filter === "completed" ? t.done : !t.done)
   )
+  const categoryCount = (id: CategoryId) =>
+    todos.filter((t) => categoryInfo(t.category).id === id).length
   const notifyOn = notifications.permission === "granted"
 
   return (
     <>
     <BackgroundLayer settings={background.settings} />
-    <div className="mx-auto flex min-h-svh w-full max-w-4xl flex-col gap-4 bg-background/70 p-3 backdrop-blur-sm sm:p-6 md:my-4 md:min-h-[calc(100svh-2rem)] md:rounded-3xl">
+    <div className="relative isolate mx-auto flex min-h-svh w-full max-w-4xl flex-col gap-4 p-3 sm:p-6 md:my-4 md:min-h-[calc(100svh-2rem)] md:rounded-3xl">
+      {/* 사진 위에 깔리는 내용 영역 배경. 진하기는 배경 설정에서 조절한다. */}
+      <div
+        aria-hidden
+        data-testid="panel-bg"
+        className="pointer-events-none absolute inset-0 -z-10 bg-background transition-opacity md:rounded-3xl"
+        style={{ opacity: (background.settings.panel ?? DEFAULT_PANEL) / 100 }}
+      />
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Button
@@ -227,6 +248,20 @@ export function TodoApp() {
           </h1>
         </div>
         <div className="flex items-center gap-1">
+          <label className="hidden items-center gap-1 text-xs text-muted-foreground sm:flex">
+            배경
+            <input
+              type="range"
+              min={0}
+              max={100}
+              step={5}
+              className="w-20"
+              aria-label="배경 사진 투명도"
+              title={`배경 사진 ${background.settings.opacity}%`}
+              value={background.settings.opacity}
+              onChange={(e) => background.patch({ opacity: Number(e.target.value) })}
+            />
+          </label>
           {notifications.permission !== "unsupported" && (
             <Button
               size="sm"
@@ -366,6 +401,7 @@ export function TodoApp() {
               actions.add(text, dateForList, extra)
               // 새 항목이 보이도록 필터를 '전체'로 되돌린다
               setFilter("all")
+              setCategory("all")
             }}
           >
             <input
@@ -376,6 +412,27 @@ export function TodoApp() {
               onChange={(e) => e.target.value && setListDate(e.target.value)}
             />
           </AddTodoInput>
+          <div className="flex flex-wrap gap-1" role="group" aria-label="분류">
+            <Button
+              size="sm"
+              variant={category === "all" ? "default" : "ghost"}
+              aria-pressed={category === "all"}
+              onClick={() => setCategory("all")}
+            >
+              모든 분류 ({todos.length})
+            </Button>
+            {CATEGORIES.map((c) => (
+              <Button
+                key={c.id}
+                size="sm"
+                variant={category === c.id ? "default" : "ghost"}
+                aria-pressed={category === c.id}
+                onClick={() => setCategory(c.id)}
+              >
+                {c.emoji} {c.label} ({categoryCount(c.id)})
+              </Button>
+            ))}
+          </div>
           <div className="flex gap-1" role="group" aria-label="필터">
             {FILTERS.map(({ value, label }) => (
               <Button

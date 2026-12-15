@@ -8,7 +8,14 @@ import { inputClass } from "@/components/todo-item"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { dday, formatDay } from "@/lib/date"
-import { NOTIFY_OPTIONS, colorOf, type Todo, type TodoActions } from "@/lib/todo"
+import {
+  CATEGORIES,
+  NOTIFY_OPTIONS,
+  colorOf,
+  type CategoryId,
+  type Todo,
+  type TodoActions,
+} from "@/lib/todo"
 import { cn } from "@/lib/utils"
 
 /** 일정을 포스트잇처럼 한 장으로 보여 주고 바로 고칠 수 있는 창 */
@@ -122,6 +129,21 @@ export function Postit({
             />
           </label>
         </div>
+
+        <label className="flex flex-col gap-1 text-xs">
+          분류
+          <select
+            className={inputClass}
+            value={todo.category ?? "mine"}
+            onChange={(e) => update({ category: e.target.value as CategoryId })}
+          >
+            {CATEGORIES.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.emoji} {c.label}
+              </option>
+            ))}
+          </select>
+        </label>
 
         <label className="flex flex-col gap-1 text-xs">
           알림

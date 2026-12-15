@@ -9,7 +9,7 @@ import {
   type ExternalSettings,
   type Subscription,
 } from "@/lib/external"
-import type { Todo } from "@/lib/todo"
+import { KIND_CATEGORY, type Todo } from "@/lib/todo"
 
 import { useLocalStorage } from "@/hooks/use-local-storage"
 
@@ -73,6 +73,7 @@ export function useExternalSync(setTodos: SetTodos) {
               date: e.date,
               time: e.time,
               subId: sub.id,
+              category: KIND_CATEGORY[sub.kind],
             }
           })
           return [...next, ...prev.filter((t) => t.subId !== sub.id)]
@@ -113,6 +114,18 @@ export function useExternalSync(setTodos: SetTodos) {
     const timer = setInterval(tick, CHECK_MS)
     return () => clearInterval(timer)
   }, [refresh, setSettings])
+
+  // 분류가 없던 예전 외부 일정에 분류를 붙인다 (한 번만)
+  React.useEffect(() => {
+    const subs = latest.current.subs
+    setTodos((prev) => {
+      if (!prev.some((t) => t.subId && !t.category)) return prev
+      return prev.map((t) => {
+        const sub = t.subId && !t.category ? subs.find((s) => s.id === t.subId) : undefined
+        return sub ? { ...t, category: KIND_CATEGORY[sub.kind] } : t
+      })
+    })
+  }, [setTodos])
 
   // 첫 실행: 키가 필요 없는 네이버 영화 일정을 기본으로 구독한다
   React.useEffect(() => {

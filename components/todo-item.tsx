@@ -7,7 +7,16 @@ import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { ColorPicker } from "@/components/color-picker"
 import { cn } from "@/lib/utils"
-import { colorOf, type ColorId, type Todo, type TodoActions, type TodoExtra } from "@/lib/todo"
+import {
+  CATEGORIES,
+  categoryInfo,
+  colorOf,
+  type CategoryId,
+  type ColorId,
+  type Todo,
+  type TodoActions,
+  type TodoExtra,
+} from "@/lib/todo"
 
 export const inputClass =
   "h-9 w-full min-w-0 rounded-4xl border border-input bg-input/30 px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
@@ -54,6 +63,7 @@ export function TodoItem({
         />
       ) : (
         <span
+          data-slot="todo-text"
           className={cn(
             "min-w-0 flex-1 cursor-text break-words select-none",
             todo.done && "text-muted-foreground line-through"
@@ -63,6 +73,7 @@ export function TodoItem({
           {todo.text}
         </span>
       )}
+      {!editing && <CategoryBadge category={todo.category} />}
       {!editing && (showDate || todo.time) && (
         <span className="shrink-0 text-xs text-muted-foreground">
           {showDate && todo.date} {todo.time}
@@ -88,6 +99,19 @@ export function TodoItem({
   )
 }
 
+/** 분류 표시 (예: 🎬 영화) */
+export function CategoryBadge({ category }: { category?: CategoryId }) {
+  const c = categoryInfo(category)
+  return (
+    <span
+      data-slot="category-badge"
+      className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[10px] whitespace-nowrap text-muted-foreground"
+    >
+      {c.emoji} {c.label}
+    </span>
+  )
+}
+
 /** Enter로 추가하는 입력창. 한글 조합 중 Enter는 무시한다. */
 export function AddTodoInput({
   onAdd,
@@ -99,6 +123,7 @@ export function AddTodoInput({
   const [draft, setDraft] = React.useState("")
   const [color, setColor] = React.useState<ColorId>("yellow")
   const [time, setTime] = React.useState("")
+  const [category, setCategory] = React.useState<CategoryId>("mine")
 
   return (
     <div className="flex flex-col gap-2">
@@ -113,13 +138,25 @@ export function AddTodoInput({
             if (e.key !== "Enter" || e.nativeEvent.isComposing) return
             const text = draft.trim()
             if (!text) return
-            onAdd(text, { color, time: time || undefined })
+            onAdd(text, { color, time: time || undefined, category })
             setDraft("")
           }}
         />
         {children}
       </div>
       <div className="flex flex-wrap items-center gap-3">
+        <select
+          aria-label="분류"
+          className={cn(inputClass, "h-7 w-auto text-xs")}
+          value={category}
+          onChange={(e) => setCategory(e.target.value as CategoryId)}
+        >
+          {CATEGORIES.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.emoji} {c.label}
+            </option>
+          ))}
+        </select>
         <ColorPicker value={color} onChange={setColor} size="sm" />
         <input
           type="time"

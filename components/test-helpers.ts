@@ -16,9 +16,9 @@ export async function addTodo(user: User, text: string) {
 /** 목록의 항목(li)들 */
 export const items = () => screen.getAllByRole("listitem")
 
-/** 항목에서 날짜 표시를 뺀 텍스트 */
+/** 항목의 제목 텍스트 (날짜·분류 표시는 뺀다) */
 export const textOf = (li: HTMLElement) =>
-  (li.textContent ?? "").replace(/\d{4}-\d{2}-\d{2}/, "").trim()
+  (li.querySelector('[data-slot="todo-text"]')?.textContent ?? "").trim()
 
 /** 지금 목록에 보이는 항목들의 텍스트 */
 export const visibleTexts = () => screen.queryAllByRole("listitem").map(textOf)

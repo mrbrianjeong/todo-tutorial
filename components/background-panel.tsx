@@ -4,6 +4,7 @@ import * as React from "react"
 
 import { inputClass } from "@/components/todo-item"
 import { Button } from "@/components/ui/button"
+import { DEFAULT_PANEL, type BgFit } from "@/hooks/use-background"
 import type { useBackground } from "@/hooks/use-background"
 import { cn } from "@/lib/utils"
 
@@ -61,6 +62,41 @@ export function BackgroundPanel({ bg }: { bg: Bg }) {
           <Button size="xs" variant="outline" onClick={() => patch({ opacity: 60 })}>
             기본(60%)
           </Button>
+        </label>
+        <label className="flex items-center gap-3 text-sm">
+          내용 영역 배경
+          <input
+            type="range"
+            min={0}
+            max={100}
+            step={5}
+            className="flex-1"
+            aria-label="내용 영역 배경 농도"
+            value={settings.panel ?? DEFAULT_PANEL}
+            onChange={(e) => patch({ panel: Number(e.target.value) })}
+          />
+          <span className="w-10 text-right tabular-nums">
+            {settings.panel ?? DEFAULT_PANEL}%
+          </span>
+          <Button size="xs" variant="outline" onClick={() => patch({ panel: DEFAULT_PANEL })}>
+            기본({DEFAULT_PANEL}%)
+          </Button>
+        </label>
+        <p className="text-xs text-muted-foreground">
+          사진을 더 또렷하게 보려면 &quot;내용 영역 배경&quot;을 낮추세요. 0%면 글씨 뒤에 막이 없습니다.
+        </p>
+        <label className="flex items-center gap-3 text-sm">
+          크기 맞춤
+          <select
+            className={cn(inputClass, "w-auto")}
+            aria-label="크기 맞춤"
+            value={settings.fit ?? "auto"}
+            onChange={(e) => patch({ fit: e.target.value as BgFit })}
+          >
+            <option value="auto">자동 (창 모양에 맞춤)</option>
+            <option value="cover">화면 채우기 (잘릴 수 있음)</option>
+            <option value="contain">사진 전체 보기</option>
+          </select>
         </label>
         <div className="flex flex-wrap gap-4 text-sm">
           <label className="flex items-center gap-2">
