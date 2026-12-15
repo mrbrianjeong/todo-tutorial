@@ -1,0 +1,386 @@
+"use client"
+
+import * as React from "react"
+import { Bell, BellRing, Share2, X } from "lucide-react"
+
+import {
+  DayView,
+  MonthView,
+  WeekView,
+  YearView,
+  type View,
+} from "@/components/calendar-views"
+import { BackgroundLayer } from "@/components/background"
+import { BackgroundPanel } from "@/components/background-panel"
+import { DateCalculator } from "@/components/date-calculator"
+import { ExternalPanel } from "@/components/external-panel"
+import { Postit } from "@/components/postit"
+import { ShareDialog } from "@/components/share-dialog"
+import { AddTodoInput, TodoItem, inputClass } from "@/components/todo-item"
+import { Button } from "@/components/ui/button"
+import { useBackground } from "@/hooks/use-background"
+import { useExternalSync } from "@/hooks/use-external-sync"
+import { useLocalStorage } from "@/hooks/use-local-storage"
+import { useNotifications } from "@/hooks/use-notifications"
+import {
+  addDays,
+  addMonths,
+  addYears,
+  formatDay,
+  parseKey,
+  todayKey,
+  weekDays,
+} from "@/lib/date"
+import { decodeShare } from "@/lib/share"
+import { colorOf, sortByDateTime, type Todo, type TodoActions } from "@/lib/todo"
+import { cn } from "@/lib/utils"
+
+const TABS: { view: View; label: string }[] = [
+  { view: "list", label: "목록" },
+  { view: "day", label: "일별" },
+  { view: "week", label: "주별" },
+  { view: "month", label: "월별" },
+  { view: "year", label: "연도별" },
+  { view: "calc", label: "날짜 계산기" },
+  { view: "external", label: "외부 일정" },
+  { view: "background", label: "배경" },
+]
+
+const CALENDAR_VIEWS: View[] = ["day", "week", "month", "year"]
+
+const noopSubscribe = () => () => {}
+
+function title(view: View, cursor: string) {
+  const d = parseKey(cursor)
+  if (view === "day") return formatDay(cursor)
+  if (view === "week") {
+    const days = weekDays(cursor)
+    return `${days[0]} ~ ${days[6]}`
+  }
+  if (view === "month") return `${d.getFullYear()}년 ${d.getMonth() + 1}월`
+  return `${d.getFullYear()}년`
+}
+
+function shift(view: View, cursor: string, dir: 1 | -1) {
+  if (view === "day") return addDays(cursor, dir)
+  if (view === "week") return addDays(cursor, 7 * dir)
+  if (view === "month") return addMonths(cursor, dir)
+  return addYears(cursor, dir)
+}
+
+/** 현재 보기에 해당하는 날짜 범위 [from, to]. 전체 보기면 null */
+function rangeOf(view: View, cursor: string): [string, string] | null {
+  const d = parseKey(cursor)
+  if (view === "day") return [cursor, cursor]
+  if (view === "week") {
+    const days = weekDays(cursor)
+    return [days[0], days[6]]
+  }
+  if (view === "month") {
+    const y = d.getFullYear()
+    const m = d.getMonth()
+    const pad = (n: number) => String(n).padStart(2, "0")
+    const last = new Date(y, m + 1, 0).getDate()
+    return [`${y}-${pad(m + 1)}-01`, `${y}-${pad(m + 1)}-${pad(last)}`]
+  }
+  if (view === "year") return [`${d.getFullYear()}-01-01`, `${d.getFullYear()}-12-31`]
+  return null
+}
+
+export function TodoApp() {
+  const [stored, setTodos] = useLocalStorage<Todo[]>("todos", [])
+  const [view, setView] = React.useState<View>("month")
+  const [cursorState, setCursor] = React.useState<string | null>(null)
+  const [listDate, setListDate] = React.useState<string | null>(null)
+  const [openId, setOpenId] = React.useState<string | null>(null)
+  const [share, setShare] = React.useState<{ title: string; todos: Todo[] } | null>(null)
+  const [sharedClosed, setSharedClosed] = React.useState(false)
+
+  // 서버와 클라이언트의 "오늘"이 다를 수 있으므로 마운트 후에만 그린다
+  const mounted = React.useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false
+  )
+
+  const today = mounted ? todayKey() : ""
+  const cursor = cursorState ?? today
+
+  // 이전 버전에서 저장된 데이터(날짜·색상이 없는 항목)를 보정한다
+  const todos = React.useMemo(
+    () =>
+      stored.map((t) => ({
+        ...t,
+        date: t.date || today,
+        color: colorOf(t.color).id,
+      })),
+    [stored, today]
+  )
+
+  const byDate = React.useMemo(() => {
+    const map = new Map<string, Todo[]>()
+    for (const t of todos) map.set(t.date, [...(map.get(t.date) ?? []), t])
+    // 시간이 없는 일정이 먼저, 시간이 있는 일정은 시간순 (같으면 추가한 순서 유지)
+    for (const list of map.values()) {
+      list.sort((a, b) => (a.time ?? "").localeCompare(b.time ?? ""))
+    }
+    return map
+  }, [todos])
+
+  const actions = React.useMemo<TodoActions>(
+    () => ({
+      add: (text, date, extra) =>
+        setTodos((prev) => [
+          {
+            id: crypto.randomUUID(),
+            text,
+            done: false,
+            date,
+            color: "yellow",
+            ...extra,
+          },
+          ...prev,
+        ]),
+      toggle: (id, done) =>
+        setTodos((prev) => prev.map((t) => (t.id === id ? { ...t, done } : t))),
+      remove: (id) => setTodos((prev) => prev.filter((t) => t.id !== id)),
+      update: (id, patch) =>
+        setTodos((prev) => prev.map((t) => (t.id === id ? { ...t, ...patch } : t))),
+    }),
+    [setTodos]
+  )
+
+  const notifications = useNotifications(todos)
+  const external = useExternalSync(setTodos)
+  const background = useBackground()
+
+  // 공유 링크(?share=...)로 들어온 경우
+  const shared = React.useMemo(
+    () => (mounted ? decodeShare(new URLSearchParams(window.location.search).get("share")) : null),
+    [mounted]
+  )
+
+  if (!mounted) return null
+
+  function select(key: string, nextView?: View) {
+    setCursor(key)
+    if (nextView) setView(nextView)
+  }
+
+  function openShare() {
+    const range = rangeOf(view, cursor)
+    const list = range
+      ? todos.filter((t) => t.date >= range[0] && t.date <= range[1])
+      : todos
+    setShare({
+      title: range ? title(view, cursor) : "전체 일정",
+      todos: sortByDateTime(list),
+    })
+  }
+
+  function closeShared() {
+    setSharedClosed(true)
+    window.history.replaceState(null, "", window.location.pathname)
+  }
+
+  const openTodo = todos.find((t) => t.id === openId) ?? null
+  const open = (t: Todo) => setOpenId(t.id)
+  const common = { cursor, today, byDate, actions, select, open }
+  const dateForList = listDate ?? today
+  const notifyOn = notifications.permission === "granted"
+
+  return (
+    <>
+    <BackgroundLayer settings={background.settings} />
+    <div className="mx-auto flex min-h-svh w-full max-w-4xl flex-col gap-4 bg-background/70 p-3 backdrop-blur-sm sm:p-6 md:my-4 md:min-h-[calc(100svh-2rem)] md:rounded-3xl">
+      <div className="flex items-center justify-between gap-2">
+        <h1 className="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-3xl font-bold tracking-tight text-transparent">
+          ✨ Todo
+        </h1>
+        <div className="flex items-center gap-1">
+          {notifications.permission !== "unsupported" && (
+            <Button
+              size="sm"
+              variant="ghost"
+              disabled={notifyOn}
+              onClick={() => void notifications.requestPermission()}
+              title={
+                notifications.permission === "denied"
+                  ? "브라우저 설정에서 알림을 허용해 주세요"
+                  : undefined
+              }
+            >
+              {notifyOn ? <BellRing /> : <Bell />}
+              {notifyOn
+                ? "알림 켜짐"
+                : notifications.permission === "denied"
+                  ? "알림 차단됨"
+                  : "알림 허용"}
+            </Button>
+          )}
+          <Button size="sm" variant="outline" onClick={openShare}>
+            <Share2 />
+            공유
+          </Button>
+        </div>
+      </div>
+
+      {notifications.alerts.length > 0 && (
+        <ul className="fixed top-4 right-4 z-[70] flex w-72 max-w-[calc(100vw-2rem)] flex-col gap-2" aria-live="assertive">
+          {notifications.alerts.map((a) => (
+            <li
+              key={a.key}
+              className="flex items-start gap-2 rounded-2xl border bg-background p-3 shadow-lg"
+            >
+              <BellRing className="mt-0.5 size-4 shrink-0 text-primary" />
+              <button
+                type="button"
+                className="min-w-0 flex-1 text-left"
+                onClick={() => {
+                  setOpenId(a.todoId)
+                  notifications.dismiss(a.key)
+                }}
+              >
+                <p className="truncate text-sm font-medium">{a.text}</p>
+                <p className="text-xs text-muted-foreground">{a.when}</p>
+              </button>
+              <Button
+                variant="ghost"
+                size="icon-xs"
+                aria-label="알림 닫기"
+                onClick={() => notifications.dismiss(a.key)}
+              >
+                <X />
+              </Button>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {shared && !sharedClosed && (
+        <section className="flex flex-col gap-2 rounded-2xl border border-primary/50 bg-muted/40 p-4">
+          <h2 className="font-semibold">공유받은 일정 {shared.length}개</h2>
+          <ul className="flex flex-col gap-1 text-sm">
+            {shared.map((e, i) => (
+              <li key={i} className={cn("border-l-4 pl-2", colorOf(e.c).bar)}>
+                {e.d} {e.m} {e.t}
+              </li>
+            ))}
+          </ul>
+          <div className="flex gap-2">
+            <Button
+              size="sm"
+              onClick={() => {
+                // 오래된 것부터 넣어야 목록 맨 위가 첫 일정이 된다
+                for (const e of [...shared].reverse()) {
+                  actions.add(e.t, e.d, { color: e.c, time: e.m })
+                }
+                closeShared()
+              }}
+            >
+              내 일정에 추가
+            </Button>
+            <Button size="sm" variant="ghost" onClick={closeShared}>
+              닫기
+            </Button>
+          </div>
+        </section>
+      )}
+
+      <nav
+        className="-mx-3 flex gap-1 overflow-x-auto px-3 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
+        aria-label="보기 전환"
+      >
+        {TABS.map((tab) => (
+          <Button
+            key={tab.view}
+            size="sm"
+            className="shrink-0"
+            variant={view === tab.view ? "default" : "ghost"}
+            aria-pressed={view === tab.view}
+            onClick={() => setView(tab.view)}
+          >
+            {tab.label}
+          </Button>
+        ))}
+      </nav>
+
+      {CALENDAR_VIEWS.includes(view) && (
+        <div className="flex items-center gap-2">
+          <Button
+            size="sm"
+            variant="outline"
+            aria-label="이전"
+            onClick={() => setCursor(shift(view, cursor, -1))}
+          >
+            ‹
+          </Button>
+          <Button
+            size="sm"
+            variant="outline"
+            aria-label="다음"
+            onClick={() => setCursor(shift(view, cursor, 1))}
+          >
+            ›
+          </Button>
+          <Button size="sm" variant="outline" onClick={() => setCursor(today)}>
+            오늘
+          </Button>
+          <span className="ml-2 font-medium">{title(view, cursor)}</span>
+        </div>
+      )}
+
+      {view === "list" && (
+        <div className="flex flex-col gap-3 md:max-w-xl">
+          <AddTodoInput onAdd={(text, extra) => actions.add(text, dateForList, extra)}>
+            <input
+              type="date"
+              className={`${inputClass} w-auto shrink-0`}
+              aria-label="날짜"
+              value={dateForList}
+              onChange={(e) => e.target.value && setListDate(e.target.value)}
+            />
+          </AddTodoInput>
+          <ul className="flex flex-col gap-1">
+            {todos.map((t) => (
+              <TodoItem key={t.id} todo={t} actions={actions} onOpen={open} showDate />
+            ))}
+          </ul>
+        </div>
+      )}
+      {view === "day" && <DayView {...common} />}
+      {view === "week" && <WeekView {...common} />}
+      {view === "month" && <MonthView {...common} />}
+      {view === "year" && <YearView {...common} />}
+      {view === "calc" && (
+        <DateCalculator
+          today={today}
+          onAddEvent={(text, date) => {
+            actions.add(text, date)
+            select(date, "day")
+          }}
+        />
+      )}
+      {view === "external" && <ExternalPanel sync={external} />}
+      {view === "background" && <BackgroundPanel bg={background} />}
+
+      {openTodo && (
+        <Postit
+          todo={openTodo}
+          today={today}
+          actions={actions}
+          onClose={() => setOpenId(null)}
+          onShare={(t) => setShare({ title: t.text, todos: [t] })}
+        />
+      )}
+      {share && (
+        <ShareDialog
+          title={share.title}
+          todos={share.todos}
+          onClose={() => setShare(null)}
+        />
+      )}
+    </div>
+    </>
+  )
+}
