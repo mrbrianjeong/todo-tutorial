@@ -36,9 +36,14 @@ describe("TodoApp hydration", () => {
     })
 
     expect(onRecoverableError).not.toHaveBeenCalled()
-    // hydration 뒤에는 브라우저 기준으로 안내 문구가 보인다
-    expect(container.textContent).toContain("할 일은 이 브라우저에 저장됩니다")
-
     act(() => root?.unmount())
+  })
+
+  it("목록 화면에서 저장 안내 문구가 보인다", async () => {
+    const { render, screen } = await import("@testing-library/react")
+    const userEvent = (await import("@testing-library/user-event")).default
+    render(<TodoApp />)
+    await userEvent.setup().click(screen.getByRole("button", { name: "목록" }))
+    expect(screen.getByText("할 일은 이 브라우저에 저장됩니다")).toBeInTheDocument()
   })
 })
